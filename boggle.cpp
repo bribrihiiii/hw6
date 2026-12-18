@@ -96,4 +96,63 @@ bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>
 {
 //add your solution here!
 
+	// check if we went off the board
+	// (r and c are unsigned so they can't be negative, just check if too big)
+	unsigned int boardSize = board.size();
+	if(r >= boardSize || c >= boardSize)
+	{
+		// we are off the board so we can't add any more letters
+		return false;
+	}
+
+	// add the letter at this spot to the word
+	std::string newWord = word + board[r][c];
+
+	// check if the new word is a prefix of some longer word
+	bool isAPrefix = false;
+	if(prefix.find(newWord) != prefix.end())
+	{
+		isAPrefix = true;
+	}
+
+	// check if the new word is a real word
+	bool isARealWord = false;
+	if(dict.find(newWord) != dict.end())
+	{
+		isARealWord = true;
+	}
+
+	// if its not a prefix then there's no point going further (backtrack)
+	if(isAPrefix == false)
+	{
+		if(isARealWord == true)
+		{
+			result.insert(newWord);
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+
+	// it IS a prefix so keep going in the same direction
+	unsigned int nextRow = r + dr;
+	unsigned int nextColumn = c + dc;
+	bool foundALongerWord = boggleHelper(dict, prefix, board, newWord, result, nextRow, nextColumn, dr, dc);
+
+	if(foundALongerWord == true)
+	{
+		// a longer word was already added so don't add this shorter one
+		return true;
+	}
+
+	// no longer word was found so add this one if it's a real word
+	if(isARealWord == true)
+	{
+		result.insert(newWord);
+		return true;
+	}
+
+	return false;
 }

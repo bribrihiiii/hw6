@@ -1,5 +1,5 @@
 CXX=g++
-CXXFLAGS=-g -Wall -std=c++11 
+CXXFLAGS=-g -Wall -std=c++17 
 GTESTINCL := -I /usr/include/gtest/  
 GTESTLIBS := -lgtest -lgtest_main  -lpthread
 # Uncomment for parser DEBUG
